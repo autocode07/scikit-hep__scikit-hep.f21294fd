@@ -1,0 +1,27 @@
+# dependabot.yml
+
+version: 2
+updates:
+
+  # Maintain dependencies for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    reviewers:
+      - "eduardo-rodrigues"
+    commit-message:
+      prefix: "chore GHA deps:"
+
+  # Maintain dependencies for python
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    reviewers:
+      - "eduardo-rodrigues"
+    commit-message:
+      prefix: "chore pip deps:"
+    ignore:
+       - dependency-name: "*"
+         update-types: ["version-update:semver-patch"]
